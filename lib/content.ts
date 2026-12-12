@@ -81,7 +81,8 @@ export function getLesson(lessonId: string): LessonData | undefined {
   const quizPath = path.join(lessonDir, "quiz.json");
   if (fs.existsSync(quizPath)) {
     try {
-      quiz = JSON.parse(fs.readFileSync(quizPath, "utf-8")) as QuizItem[];
+      const bank = JSON.parse(fs.readFileSync(quizPath, "utf-8")) as QuizItem[];
+      quiz = randomizeQuiz(bank);
     } catch {
       quiz = [];
     }
@@ -94,6 +95,27 @@ export function getLesson(lessonId: string): LessonData | undefined {
     html: marked.parse(content) as string,
     quiz,
   };
+}
+
+function shuffle<T>(arr: T[]): T[] {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+/** Перемішує порядок питань і варіантів відповіді (щоб повторні спроби відрізнялись). */
+function randomizeQuiz(bank: QuizItem[]): QuizItem[] {
+  return shuffle(bank).map((q) => {
+    const order = shuffle(q.options.map((_, i) => i));
+    return {
+      ...q,
+      options: order.map((i) => q.options[i]),
+      correct: order.indexOf(q.correct),
+    };
+  });
 }
 
 export function getGlossary(): GlossaryEntry[] {
