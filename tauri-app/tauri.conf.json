@@ -24,6 +24,7 @@
   "bundle": {
     "active": true,
     "targets": ["app", "dmg"],
+    "createUpdaterArtifacts": true,
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",
@@ -31,5 +32,13 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IERDNDUwNUI4NDM5M0FFMEYKUldRUHJwTkR1QVZGM0hLQU9MakVDb3h4cThzUVYwTW9qd1Q5K25pTUp1VUNBYngva2E1S3RBejMK",
+      "endpoints": [
+        "https://github.com/tinkltos/AML_CRYPTO/releases/latest/download/latest.json"
+      ]
+    }
   }
 }

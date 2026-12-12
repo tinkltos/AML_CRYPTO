@@ -65,10 +65,30 @@ AML_SERVER_URL=http://localhost:3000 npx @tauri-apps/cli build
 `.github/workflows/desktop.yml` збирає macOS-апку в GitHub Actions:
 
 - пуш тегу `v*` (напр. `git tag v0.1.1 && git push origin v0.1.1`) →
-  GitHub Release з `.dmg`;
+  GitHub Release з `.dmg` та `latest.json` (маніфест для автооновлень);
 - Actions → workflow dispatch → артефакт без релізу.
 
-Перед першим релізом додай у repo **Variables** `AML_SERVER_URL`
-(адреса сервера в Tailscale, напр. `http://імʼя-мака.tailnet.ts.net:3000`).
+Перед першим релізом додай у repo:
 
-Апка не підписана: при першому запуску — правий клік → «Відкрити».
+- **Variables**: `AML_SERVER_URL` — адреса сервера (Tailscale або LAN,
+  напр. `http://192.168.0.108:3000`);
+- **Secrets**: `TAURI_PRIVATE_KEY` — вміст файла `~/.tauri/aml-tracker.key`
+  (`pbcopy < ~/.tauri/aml-tracker.key`). Приватний ключ підписує оновлення;
+  його втрата означає, що встановлені копії апки більше не оновлюватимуться.
+  `TAURI_KEY_PASSWORD` — не потрібен (ключ без пароля).
+
+## Автооновлення апки
+
+Контент оновлюється автоматично — апка відкриває сервер. Для самої
+оболонки (Tauri) вбудований Tauri Updater:
+
+1. піднімай версію в `tauri-app/Cargo.toml` і `tauri-app/tauri.conf.json`
+   (напр. `0.1.1`), закоміть;
+2. `git tag v0.1.1 && git push origin v0.1.1 && git push`;
+3. CI зібре, підпише і викладе в Release `latest.json` + артефакти;
+4. апки на іншому Маці самі знайдуть оновлення при наступному запуску
+   (ендпоінт: `github.com/tinkltos/AML_CRYPTO/releases/latest/download/latest.json`,
+   перевірка підпису — публічний ключ у `tauri.conf.json`).
+
+Приватний ключ оновлень: `~/.tauri/aml-tracker.key` — зроби резервну
+копію (зашифруй/поклади в пароль-менеджер).

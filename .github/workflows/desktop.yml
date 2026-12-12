@@ -26,6 +26,8 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           AML_SERVER_URL: ${{ vars.AML_SERVER_URL }}
+          TAURI_PRIVATE_KEY: ${{ secrets.TAURI_PRIVATE_KEY }}
+          TAURI_KEY_PASSWORD: ${{ secrets.TAURI_KEY_PASSWORD }}
         with:
           projectPath: tauri-app
           tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
