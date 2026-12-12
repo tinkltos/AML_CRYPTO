@@ -33,7 +33,7 @@ export default function MarkDoneButton({ lessonId }: { lessonId: string }) {
       type="button"
       onClick={markDone}
       disabled={busy}
-      className="rounded-lg border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-indigo-400 hover:text-indigo-600 disabled:opacity-50"
+      className="rounded-xl border border-violet-300 px-4 py-2 text-sm font-medium text-violet-700 transition hover:bg-violet-50 disabled:opacity-50"
     >
       {busy ? "Зберігаю…" : "Позначити урок пройденим"}
     </button>

@@ -1,12 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --bg: #f8fafc;
-}
-
-body {
-  background: var(--bg);
-  color: #0f172a;
+  --accent: #7c3aed;
 }
 
 /* Простий стиль для контенту уроків (рендер markdown) */
@@ -43,7 +38,7 @@ body {
   font-weight: 600;
 }
 .prose-lesson blockquote {
-  border-left: 4px solid #6366f1;
+  border-left: 4px solid #7c3aed;
   padding-left: 1rem;
   color: #475569;
   margin: 1rem 0;

@@ -29,7 +29,7 @@ export default function GlossarySearch({
         onChange={(e) => setQuery(e.target.value)}
         placeholder="Пошук терміну…"
         aria-label="Пошук терміну"
-        className="w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-indigo-400 focus:ring-2 focus:ring-indigo-100"
+        className="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm outline-none transition focus:border-violet-400 focus:ring-2 focus:ring-violet-100"
       />
 
       {filtered.length === 0 ? (
@@ -41,14 +41,14 @@ export default function GlossarySearch({
           {filtered.map((entry) => (
             <li
               key={entry.term}
-              className="rounded-xl border border-slate-200 bg-white p-4"
+              className="rounded-2xl border border-violet-100 bg-white p-4 shadow-sm"
             >
               <div className="flex items-baseline justify-between gap-3">
                 <h2 className="font-semibold text-slate-900">{entry.term}</h2>
                 {entry.lesson && (
                   <Link
                     href={`/lesson/${entry.lesson}`}
-                    className="shrink-0 text-xs font-medium text-indigo-600 hover:text-indigo-800"
+                    className="shrink-0 text-xs font-medium text-violet-600 hover:text-violet-800"
                   >
                     до уроку →
                   </Link>

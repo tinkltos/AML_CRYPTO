@@ -1,21 +1,41 @@
 import Link from "next/link";
-import { getTracks, countLessons, pluralUA } from "@/lib/content";
+import { getTracks, countLessons, pluralUA, getGlossary } from "@/lib/content";
 import { getAllProgress } from "@/lib/db";
+import Gauge from "@/components/Gauge";
 
 export const dynamic = "force-dynamic";
 
 export default function HomePage() {
   const tracks = getTracks();
   const { total } = countLessons();
+  const glossaryCount = getGlossary().length;
   const progress = getAllProgress();
   const done = progress.filter((p) => p.status === "done").length;
+  const scores = progress
+    .map((p) => p.score)
+    .filter((s): s is number => s !== null && s !== undefined);
+  const avgScore =
+    scores.length > 0
+      ? Math.round(scores.reduce((a, b) => a + b, 0) / scores.length)
+      : 0;
   const percent = total > 0 ? Math.round((done / total) * 100) : 0;
+
+  const tiles = [
+    { label: "Уроків усього", value: String(total), gauge: null as number | null },
+    { label: "Пройдено", value: String(done), gauge: percent },
+    {
+      label: "Середній бал",
+      value: scores.length > 0 ? `${avgScore}%` : "—",
+      gauge: scores.length > 0 ? avgScore : null,
+    },
+    { label: "Термінів у глосарії", value: String(glossaryCount), gauge: null },
+  ];
 
   return (
     <div className="space-y-8">
       <section>
         <h1 className="text-3xl font-bold text-slate-900">
-          Навчальна платформа
+          Вітаємо у навчальному просторі
         </h1>
         <p className="mt-2 max-w-2xl text-slate-600">
           Два напрями: протидія відмиванню грошей (AML) та відстеження
@@ -24,25 +44,27 @@ export default function HomePage() {
         </p>
       </section>
 
-      <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <div className="flex items-center justify-between">
-          <h2 className="font-semibold text-slate-900">Загальний прогрес</h2>
-          <span className="text-sm text-slate-500">
-            {done} з {pluralUA(total, "урок", "уроки", "уроків")}
-          </span>
-        </div>
-        <div
-          className="mt-3 h-2.5 w-full overflow-hidden rounded-full bg-slate-100"
-          role="progressbar"
-          aria-valuenow={percent}
-          aria-valuemin={0}
-          aria-valuemax={100}
-        >
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4" aria-label="Статистика навчання">
+        {tiles.map((tile) => (
           <div
-            className="h-full rounded-full bg-indigo-600 transition-all"
-            style={{ width: `${percent}%` }}
-          />
-        </div>
+            key={tile.label}
+            className="flex items-center justify-between rounded-2xl border border-violet-100 bg-white p-5 shadow-sm"
+          >
+            <div>
+              <p className="text-2xl font-bold text-slate-900">{tile.value}</p>
+              <p className="mt-1 text-xs font-medium text-slate-500">
+                {tile.label}
+              </p>
+            </div>
+            {tile.gauge !== null ? (
+              <Gauge percent={tile.gauge} label={`${tile.label}: ${tile.gauge}%`} />
+            ) : (
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-50 text-violet-600">
+                ●
+              </span>
+            )}
+          </div>
+        ))}
       </section>
 
       <section className="grid gap-4 sm:grid-cols-2">
@@ -51,15 +73,22 @@ export default function HomePage() {
           const doneInTrack = progress.filter(
             (p) => p.status === "done" && lessons.some((l) => l.id === p.lesson_id)
           ).length;
+          const trackPercent =
+            lessons.length > 0
+              ? Math.round((doneInTrack / lessons.length) * 100)
+              : 0;
           return (
             <Link
               key={track.id}
               href={`/track/${track.id}`}
-              className="group rounded-xl border border-slate-200 bg-white p-6 transition hover:border-indigo-300 hover:shadow-sm"
+              className="group rounded-2xl border border-violet-100 bg-white p-6 shadow-sm transition hover:border-violet-300 hover:shadow-md"
             >
-              <h2 className="text-lg font-bold text-slate-900 group-hover:text-indigo-600">
-                {track.title}
-              </h2>
+              <div className="flex items-start justify-between gap-4">
+                <h2 className="text-lg font-bold text-slate-900 group-hover:text-violet-700">
+                  {track.title}
+                </h2>
+                <Gauge percent={trackPercent} label={`${track.title}: ${trackPercent}%`} />
+              </div>
               <p className="mt-2 text-sm text-slate-600">{track.description}</p>
               <p className="mt-4 text-xs font-medium text-slate-400">
                 {pluralUA(track.modules.length, "модуль", "модулі", "модулів")} ·{" "}
@@ -71,7 +100,7 @@ export default function HomePage() {
         })}
       </section>
 
-      <section className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
+      <section className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">
         <strong>Застереження:</strong> матеріали присвячені виключно
         протидії легалізації злочинних доходів. Наведені механики описуються
         для того, щоб їх розпізнавати, а не використовувати.
