@@ -2,5 +2,6 @@ node_modules/
 .next/
 data/
 *.db
+logs/
 .DS_Store
 npm-debug.log*
