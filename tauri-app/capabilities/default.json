@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Дозволи для десктоп-вікон",
+  "windows": ["placeholder", "main"],
+  "permissions": ["core:default"]
+}

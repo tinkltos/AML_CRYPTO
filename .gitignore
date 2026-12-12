@@ -5,3 +5,8 @@ data/
 logs/
 .DS_Store
 npm-debug.log*
+.env.local
+
+# tauri
+tauri-app/target/
+tauri-app/gen/

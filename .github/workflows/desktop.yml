@@ -1,0 +1,42 @@
+name: Desktop (macOS)
+
+# Збірка десктоп-апки для macOS через git:
+#  - пуш тегу v*  -> реліз з .app/.dmg (її завантажує дівчина);
+#  - manual dispatch -> тільки артефактбілд без релізу.
+#
+# URL сервера пікається в бінарник з repo variable AML_SERVER_URL
+# (Settings → Secrets and variables → Actions → Variables),
+# наприклад: http://mac-mini.tailnet-xxxx.ts.net:3000
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Tauri app
+        uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AML_SERVER_URL: ${{ vars.AML_SERVER_URL }}
+        with:
+          projectPath: tauri-app
+          tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
+          releaseName: "AML Tracker ${{ github.ref_name }}"
+          releaseBody: "Десктоп-клієнт платформи AML + Crypto (macOS). Не підписано — при першому запуску: правий клік → Відкрити."
+
+      - name: Upload artifact (без релізу)
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: AML-Tracker-macOS
+          path: |
+            tauri-app/target/release/bundle/macos/*.app
+            tauri-app/target/release/bundle/dmg/*.dmg

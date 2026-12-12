@@ -18,8 +18,57 @@
 
 ## Запуск
 
+Одним натиском (бэк+фронт, прод-сервер на 0.0.0.0):
+
 ```bash
 npm install
-npm run dev        # http://localhost:3000
-npm test           # тести контенту та логіки (node --test, без залежностей)
+./start.sh          # сервер на http://localhost:3000 (+ Tailscale-URL якщо є)
+./start.sh --open   # ще й відкрити браузер
 ```
+
+Розробка:
+
+```bash
+npm run dev        # http://localhost:3000 (також доступний з мережі/Tailscale)
+npm test           # тести контенту, логіки та авторизації (node --test)
+```
+
+## Авторизація
+
+Пароль задається в `.env.local` (файл не в git):
+
+```
+AUTH_PASSWORD=твій-пароль
+```
+
+Якщо змінна не задана — вхід вимкнено (зручно для чисто локальної розробки).
+Сесія — httpOnly-cookie на 30 днів. Кнопка «Вийти» — у шапці.
+
+## Десктоп-апка (Tauri, macOS)
+
+Клієнт у `tauri-app/` — нативне вікно, що відкриває сервер. URL сервера:
+
+1. запікається під час збірки змінною `AML_SERVER_URL` (CI);
+2. або береться з оточення під час запуску;
+3. інакше — `http://localhost:3000`.
+
+Локальна збірка:
+
+```bash
+cd tauri-app
+AML_SERVER_URL=http://localhost:3000 npx @tauri-apps/cli build
+# результат: target/release/bundle/macos/*.app та bundle/dmg/*.dmg
+```
+
+## CI/CD через git
+
+`.github/workflows/desktop.yml` збирає macOS-апку в GitHub Actions:
+
+- пуш тегу `v*` (напр. `git tag v0.1.1 && git push origin v0.1.1`) →
+  GitHub Release з `.dmg`;
+- Actions → workflow dispatch → артефакт без релізу.
+
+Перед першим релізом додай у repo **Variables** `AML_SERVER_URL`
+(адреса сервера в Tailscale, напр. `http://імʼя-мака.tailnet.ts.net:3000`).
+
+Апка не підписана: при першому запуску — правий клік → «Відкрити».

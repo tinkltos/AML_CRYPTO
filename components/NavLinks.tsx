@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 
 const LINKS = [
   { href: "/", label: "Головна" },
@@ -12,6 +12,13 @@ const LINKS = [
 
 export default function NavLinks() {
   const pathname = usePathname();
+  const router = useRouter();
+
+  async function logout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    router.push("/login");
+    router.refresh();
+  }
 
   return (
     <nav
@@ -36,6 +43,13 @@ export default function NavLinks() {
           </Link>
         );
       })}
+      <button
+        type="button"
+        onClick={logout}
+        className="rounded-full px-4 py-1.5 text-sm font-medium text-slate-500 transition hover:bg-white hover:text-rose-600"
+      >
+        Вийти
+      </button>
     </nav>
   );
 }
