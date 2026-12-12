@@ -1,0 +1,56 @@
+
+> curs-aml@0.1.0 dev
+> next dev
+
+   ▲ Next.js 15.5.29
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.0.108:3000
+
+ ✓ Starting...
+ ✓ Ready in 920ms
+ ○ Compiling / ...
+ ✓ Compiled / in 1114ms (658 modules)
+ GET / 200 in 1290ms
+ ✓ Compiled /api/progress in 273ms (664 modules)
+ GET /api/progress 200 in 154ms
+ GET / 200 in 78ms
+ ✓ Compiled /lesson/[lessonId] in 226ms (687 modules)
+ ⨯ YAMLException: incomplete explicit mapping pair; a key node is missed; or followed by a non-tabulated empty line at line 3, column 26:
+    summary: Простими словами: що це таке, звідки береться сл ... 
+                             ^
+    at getLesson (lib/content.ts:78:35)
+    at LessonPage (app/lesson/[lessonId]/page.tsx:15:27)
+  76 |   const lessonDir = path.join(CONTENT_DIR, ref.lesson.path);
+  77 |   const raw = fs.readFileSync(path.join(lessonDir, "lesson.md"), "utf-8");
+> 78 |   const { data, content } = matter(raw);
+     |                                   ^
+  79 |
+  80 |   let quiz: QuizItem[] = [];
+  81 |   const quizPath = path.join(lessonDir, "quiz.json"); {
+  reason: 'incomplete explicit mapping pair; a key node is missed; or followed by a non-tabulated empty line',
+  mark: [Mark],
+  digest: '3409862231',
+  constructor: [Function: YAMLException],
+  toString: [Function: toString]
+}
+ GET /lesson/a1-1 500 in 553ms
+ ✓ Compiled in 64ms (241 modules)
+ ⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET /lesson/a1-1 200 in 82ms
+ ✓ Compiled in 189ms (701 modules)
+ GET /lesson/a1-1 200 in 64ms
+ ✓ Compiled in 127ms (701 modules)
+ GET /lesson/a1-1 200 in 37ms
+ GET /lesson/a1-1 200 in 94ms
+ POST /api/progress 200 in 20ms
+ GET /api/progress 200 in 4ms
+ ✓ Compiled /glossary in 190ms (695 modules)
+ GET /glossary 200 in 248ms
+ ✓ Compiled /track/[trackId] in 135ms (697 modules)
+ GET /track/aml 200 in 384ms
+ ✓ Compiled in 54ms (243 modules)
+ GET /track/aml 200 in 42ms
+ ✓ Compiled in 37ms (243 modules)
+ GET /track/aml 200 in 20ms
+ ✓ Compiled in 39ms (243 modules)
+ GET /track/aml 200 in 16ms

@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #f8fafc;
+}
+
+body {
+  background: var(--bg);
+  color: #0f172a;
+}
+
+/* Простий стиль для контенту уроків (рендер markdown) */
+.prose-lesson h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 1.75rem 0 0.75rem;
+}
+.prose-lesson h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin: 1.5rem 0 0.5rem;
+}
+.prose-lesson p {
+  margin: 0.75rem 0;
+  line-height: 1.7;
+}
+.prose-lesson ul,
+.prose-lesson ol {
+  margin: 0.75rem 0;
+  padding-left: 1.5rem;
+  line-height: 1.7;
+}
+.prose-lesson ul {
+  list-style: disc;
+}
+.prose-lesson ol {
+  list-style: decimal;
+}
+.prose-lesson li {
+  margin: 0.35rem 0;
+}
+.prose-lesson strong {
+  font-weight: 600;
+}
+.prose-lesson blockquote {
+  border-left: 4px solid #6366f1;
+  padding-left: 1rem;
+  color: #475569;
+  margin: 1rem 0;
+}
+.prose-lesson table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+}
+.prose-lesson th,
+.prose-lesson td {
+  border: 1px solid #e2e8f0;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+.prose-lesson th {
+  background: #f1f5f9;
+}
