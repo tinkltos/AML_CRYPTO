@@ -40,6 +40,7 @@ else
     echo "Збірка (перший запуск)…"; npm run build
   fi
   nohup npm run serve > logs/serve.log 2>&1 < /dev/null &
+  echo $! > logs/serve.pid
   echo "PID=$!"
   for i in $(seq 1 30); do
     sleep 1
@@ -60,7 +61,13 @@ fi
 # Десктоп-апка (потрібен Rust: brew install rust)
 if [ "$DESKTOP" = 1 ]; then
   APP="tauri-app/target/release/bundle/macos/AML Tracker.app"
-  if [ ! -d "$APP" ]; then
+  BIN="$APP/Contents/MacOS/aml-tracker"
+  # перебілд, якщо апки немає або вихідники tauri-апки новіші за бінарник
+  STALE=1
+  if [ -x "$BIN" ] && [ -z "$(find tauri-app/src tauri-app/Cargo.toml tauri-app/Cargo.lock tauri-app/tauri.conf.json tauri-app/capabilities tauri-app/icons -newer "$BIN" 2>/dev/null | head -1)" ]; then
+    STALE=0
+  fi
+  if [ "$STALE" = 1 ]; then
     if ! command -v cargo >/dev/null 2>&1; then
       echo "Для десктоп-апки потрібен Rust: brew install rust"; exit 1
     fi
